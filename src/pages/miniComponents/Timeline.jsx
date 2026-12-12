@@ -11,7 +11,11 @@ const Timeline = () => {
           "https://mern-portfolio-backend-ng23.onrender.com/api/v1/timeline/getall",
           { withCredentials: true }
         );
-        setTimeline(data.timelines.reverse());
+        setTimeline(
+  data.timelines.sort(
+    (a, b) => Number(a.timeline.from) - Number(b.timeline.from)
+  )
+);
       } catch (error) {
         console.error("Error fetching timeline data", error);
       }
